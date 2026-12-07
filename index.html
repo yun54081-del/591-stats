@@ -66,10 +66,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--f-body);-webkit-fo
    <div class="kicker">興城團隊 · 591</div>
    <h1 class="h title">業務件數統計</h1>
   </div>
-  <div class="pill">
-   <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
-   <span><b>每天 12:00 自動更新</b><span class="s">上次 <span id="last">—</span> · 下次 <span id="next">—</span></span></span>
-  </div>
+  <p class="note">資料日期 <span id="last">—</span><span id="next" hidden></span></p>
   <div id="status" class="msg" hidden></div>
   <div class="hero">
    <div class="blob"></div>
@@ -87,13 +84,13 @@ body{background:var(--bg);color:var(--text);font-family:var(--f-body);-webkit-fo
   </div>
   <div class="card">
    <div class="row head"><span>業務</span><span>中古屋買賣</span><span>租賃</span><span>合計</span><span>較前期</span></div>
-   <div id="rows"><div class="empty">資料載入中…每天中午統計後，這裡會列出每位業務的件數。</div></div>
+   <div id="rows"><div class="empty">資料載入中…</div></div>
    <div class="row foot"><b style="font-size:14px">團隊合計</b><span class="n" style="color:var(--acc700)" id="f-sale">—</span><span class="n" style="color:var(--sage700)" id="f-rent">—</span><span class="tot" id="f-total">—</span><span class="d"><span id="f-ds">—</span><span id="f-dr">—</span></span></div>
   </div>
   <p class="note"><span id="cmp-note">較前期：與上一次記錄比較，▲ 增加 ▼ 減少。</span><span>合計低於 5 件的業務以淺色底標示；點業務可看明細。</span></p>
   <div class="tcard">
    <h2 class="h">歷期上架件數</h2>
-   <p class="note" style="margin-bottom:10px">每天中午 12:00 自動記錄一次，全體業務加總</p>
+   <p class="note" style="margin-bottom:10px">全體業務加總，每期統計記錄一次</p>
    <div class="legend" style="color:var(--muted);margin-bottom:6px"><span><i style="background:var(--acc)"></i>中古屋買賣</span><span><i style="background:var(--sage)"></i>租賃</span></div>
    <div class="chart" id="chart"></div>
   </div>
@@ -220,7 +217,7 @@ if(SNAP&&Array.isArray(SNAP.days)&&SNAP.days.length){agents=Array.isArray(SNAP.a
  db.doc('config/agents').onSnapshot(s=>{const d=s.data();if(d&&Array.isArray(d.list)&&d.list.length){agents=d.list;render();}},()=>{});
  db.collection('days').orderBy('date','asc').limit(1000).onSnapshot(s=>{const live=s.docs.map(x=>x.data()).filter(Boolean);
    if(live.length&&(!days.length||String(live[live.length-1].date)>=String(days[days.length-1].date))){days=live;render();}
-   else if(!days.length){box.textContent='';box.appendChild(el('div',{class:'empty',text:'還沒有統計資料。每天中午 12:00 統計後會自動出現在這裡。'}));}},
+   else if(!days.length){box.textContent='';box.appendChild(el('div',{class:'empty',text:'還沒有統計資料。統計後會出現在這裡。'}));}},
   ()=>{});
 })();
 </script>
